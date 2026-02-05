@@ -1,0 +1,10 @@
+groups:
+- name: podinfo.rules
+  rules:
+  - alert: PodInfoDown
+    expr: up{job="podinfo"} == 0
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "podinfo job is down"
